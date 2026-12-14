@@ -1,6 +1,6 @@
 class Solution {
 public:
-    int countPyr(vector<vector<int>>& grid) {
+    int countInversePyramids(vector<vector<int>>& grid) {
         int result = 0;
         int row = grid.size();
         int col = grid[0].size();
@@ -22,11 +22,11 @@ public:
     int countPyramids(vector<vector<int>>& grid) {
         vector<vector<int>> temp = grid;
 
-        int result = countPyr(temp);
+        int result = countInversePyramids(temp);
 
         reverse(grid.begin(), grid.end());
 
-        result += countPyr(grid);
+        result += countInversePyramids(grid);
 
         return result;
     }
